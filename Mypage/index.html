@@ -351,6 +351,10 @@ body.owner-mode .evidence-upload-label{display:inline-flex}
 .grade-week-head{background:#dff1e8;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#10594d}
 .grade-week-head h3{font-size:1.1rem;margin:0}.grade-week-head span{font-size:.92rem;color:#3f756b}
 .grade-week-body{padding:20px;display:grid;gap:16px}.grade-week-body small{display:block;color:#71867f;margin-bottom:8px;font-size:.86rem}.grade-field-chip{display:inline-block;background:#f5f8f5;border:1px solid #e1ece5;border-radius:13px;padding:12px;color:#345d53}.grade-week-body h4{font-size:1.15rem;color:#07584d;margin:0;line-height:1.7}.grade-week-count{border-top:1px solid #e8efeb;padding-top:14px;display:flex;justify-content:space-between;align-items:center}.grade-week-count strong{font-size:1.3rem;color:#008b87}
+
+/* توسيط عنوان صفحة الشراكة المجتمعية */
+.community-page-title .community-title-row{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.community-page-title .title-center-copy{grid-column:1;text-align:center;width:100%}
 </style>
 </head>
 <body>
@@ -1064,8 +1068,8 @@ body.owner-mode .evidence-upload-label{display:inline-flex}
 </div></div>
 </section>
 <section class="page" id="page-community-partnership">
-<div class="page-title initiatives-page-title">
-<div class="title-logo-row">
+<div class="page-title initiatives-page-title community-page-title">
+<div class="title-logo-row community-title-row">
 <div class="title-center-copy"><h1>الشراكة المجتمعية</h1><p>شراكات فاعلة تصنع أثرًا في بيئة المدرسة والمجتمع</p></div>
 </div>
 </div>
@@ -1590,15 +1594,33 @@ window.addEventListener('load',loadFromHash);
 @media(max-width:600px){.initiatives-title-logo{width:92px;max-height:92px;margin-bottom:2px}.initiatives-page-title{gap:7px}}
 </style>
 <style id="global-home-button-style">
-#globalHomeButton{position:fixed;left:20px;bottom:22px;z-index:90000;width:54px;height:54px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#105d50;color:#fff;box-shadow:0 7px 22px rgba(12,65,53,.25);cursor:pointer;transition:transform .18s,background .18s}
+#globalHomeButton{position:fixed!important;left:20px!important;bottom:22px!important;z-index:100001!important;width:54px!important;height:54px!important;display:flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;border:0;border-radius:50%;background:#105d50;color:#fff;box-shadow:0 7px 22px rgba(12,65,53,.25);cursor:pointer;transition:transform .18s,background .18s}
 #globalHomeButton:hover{background:#0b493f;transform:translateY(-3px)}
 #globalHomeButton svg{width:25px;height:25px;display:block}
 #globalHomeButton:focus-visible{outline:3px solid #d4b66d;outline-offset:3px}
-@media(max-width:600px){#globalHomeButton{left:14px;bottom:18px;width:48px;height:48px}#globalHomeButton svg{width:23px;height:23px}}
+@media(max-width:600px){#globalHomeButton{left:14px!important;bottom:18px!important;width:48px!important;height:48px!important}#globalHomeButton svg{width:23px;height:23px}}
 </style>
 <button aria-label="العودة إلى الصفحة الرئيسية" id="globalHomeButton" onclick="showPage('home')" title="الرئيسية" type="button">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-7h6v7"></path></svg>
 </button>
+<script id="ensure-global-home-button">
+(function(){
+  function ensureHomeButton(){
+    var b=document.getElementById('globalHomeButton');
+    if(!b) return;
+    if(b.parentElement!==document.body) document.body.appendChild(b);
+    b.style.setProperty('position','fixed','important');
+    b.style.setProperty('display','flex','important');
+    b.style.setProperty('visibility','visible','important');
+    b.style.setProperty('opacity','1','important');
+    b.style.setProperty('z-index','100001','important');
+    b.style.setProperty('pointer-events','auto','important');
+    b.onclick=function(){ if(typeof showPage==='function') showPage('home'); else location.hash='#home'; };
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ensureHomeButton); else ensureHomeButton();
+  window.addEventListener('pageshow',ensureHomeButton);
+})();
+</script>
 <div aria-label="إعلان الموقع" aria-modal="true" id="siteAnnouncementOverlay" role="dialog">
 <div id="siteAnnouncementBox">
 <button aria-label="إغلاق الإعلان" id="siteAnnouncementClose" title="إغلاق" type="button">×</button>
